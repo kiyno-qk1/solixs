@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>solix.fun</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;900&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:#0d0d0d;
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+  justify-content:center;
+  align-items:center;
+  overflow-x:hidden;
+}
+
+/* Intro */
+.intro {
+  font-size:2.5rem;
+  font-weight:900;
+  opacity:0;
+  transform:translateY(30px);
+  transition:0.8s;
+  position:absolute;
+}
+.show { opacity:1; transform:translateY(0); }
+
+/* Main */
+#mainContent {
+  display:none;
+  text-align:center;
+  margin-top:150px;
+  animation:fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {opacity:0; transform:translateY(30px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+/* Language selector */
+#langSelect {
+  position:fixed;
+  top:10px;
+  right:10px;
+  padding:6px 12px;
+  border-radius:6px;
+  border:none;
+  font-weight:600;
+}
+
+/* Logo */
+.logo-text {
+  font-size:3rem;
+  font-weight:900;
+  color:orange;
+  margin-bottom:50px;
+  transition:0.4s;
+}
+.logo-text:hover {
+  transform:scale(1.1);
+  text-shadow:0 0 20px orange;
+}
+
+/* Buttons */
+.btn {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin:12px;
+  padding:14px 30px;
+  background:linear-gradient(135deg,orange,#ffcc66);
+  color:#000;
+  text-decoration:none;
+  border-radius:10px;
+  font-weight:600;
+  transition:0.3s;
+  box-shadow:0 4px 10px rgba(255,165,0,0.3);
+}
+.btn:hover {
+  transform:translateY(-4px);
+  box-shadow:0 8px 18px rgba(255,165,0,0.6);
+}
+
+/* Footer */
+footer {
+  margin-top:auto;
+  background:#111;
+  padding:20px;
+  text-align:center;
+  width:100%;
+}
+.footer-links a {
+  color:#fff;
+  margin:0 10px;
+  text-decoration:none;
+}
+.footer-links a:hover { color:orange; }
+
+/* Modal */
+.modal-overlay {
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.8);
+  justify-content:center;
+  align-items:center;
+}
+.modal {
+  background:#222;
+  padding:20px;
+  border-radius:12px;
+  width:90%;
+  max-width:500px;
+  transform:scale(0.9);
+  opacity:0;
+  transition:0.3s;
+}
+.modal-overlay.show .modal {
+  transform:scale(1);
+  opacity:1;
+}
+.modal-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.modal-close {
+  background:none;
+  border:none;
+  color:#fff;
+  font-size:1.5rem;
+  cursor:pointer;
+}
+.modal-footer {
+  margin-top:20px;
+  text-align:right;
+}
+.modal-btn {
+  padding:8px 16px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+.modal-btn.cancel { background:#555; color:#fff; }
+
+</style>
+</head>
+<body>
+
+<!-- Language Selector -->
+<select id="langSelect">
+  <option value="ko">🇰🇷 한국어</option>
+  <option value="en">🇺🇸 English</option>
+  <option value="jp">🇯🇵 日本語</option>
+  <option value="cn">🇨🇳 中文</option>
+</select>
+
+<!-- Intro -->
+<div id="intro1" class="intro">100% FREE</div>
+<div id="intro2" class="intro">SOLIX</div>
+
+<!-- Main Content -->
+<div id="mainContent">
+  <div class="logo-text">solix</div>
+
+  <div>
+    <a href="#" class="btn" id="command-btn">⚡ 명령어</a>
+    <a href="#" class="btn" id="openchat-btn" data-url="https://open.kakao.com/o/gvUgyjhi">💬 옾픈채팅</a>
+    <a href="#" class="btn" id="profile-btn" data-url="https://open.kakao.com/o/sfppxjhi">👤 옾픈프로필</a>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div><span class="footer-brand-text">solix.fun</span></div>
+  <div class="footer-links">
+    <p id="footerCopyright">© 2026 solix.fun</p>
+    <a href="#" id="privacy-link">개인정보처리방침</a>
+    <a href="#" id="tos-link">서비스 약관</a>
+  </div>
+</footer>
+
+<!-- Privacy Modal -->
+<div class="modal-overlay" id="privacyModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="privacyTitle">개인정보처리방침</h2>
+      <button class="modal-close" id="privacyModalClose">&times;</button>
+    </div>
+    <div class="modal-body" id="privacyBody">
+      <p><strong>최종 업데이트: 2026년 1월</strong></p>
+      <p>서비스 보호 및 검증을 위해 일부 정보를 수집할 수 있습니다.</p>
+      <p>solix봇 사용 시 약관에 동의한 것으로 간주됩니다.</p>
+      <p>동의하지 않으면 사용을 중단하세요.</p>
+      <p>사용과 관련된 모든 책임은 사용자에게 있습니다.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn cancel" id="privacyClose">닫습니다</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOS Modal -->
+<div class="modal-overlay" id="tosModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="tosTitle">서비스 약관</h2>
+      <button class="modal-close" id="tosModalClose">&times;</button>
+    </div>
+    <div class="modal-body" id="tosBody">
+      <p><strong>최종 업데이트: 2026년 1월</strong></p>
+      <p>사용 시 약관에 동의한 것으로 간주됩니다.</p>
+      <p>서비스 제공 및 보호, 검증 강화</p>
+      <p>데이터는 판매되지 않으며 검증에만 사용됩니다.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn cancel" id="tosClose">닫습니다</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Intro Animation */
+window.onload = () => {
+  const intro1 = document.getElementById('intro1');
+  const intro2 = document.getElementById('intro2');
+  const mainContent = document.getElementById('mainContent');
+  intro1.classList.add('show');
+  setTimeout(() => {
+    intro1.classList.remove('show');
+    intro2.classList.add('show');
+  }, 1500);
+  setTimeout(() => {
+    intro2.classList.remove('show');
+    mainContent.style.display = 'block';
+  }, 3000);
+};
+
+/* Modal Logic */
+function openModal(modal) {
+  modal.style.display = "flex";
+  setTimeout(() => modal.classList.add("show"), 10);
+}
+function closeModal(modal) {
+  modal.classList.remove("show");
+  setTimeout(() => modal.style.display = "none", 300);
+}
+const privacyModal = document.getElementById("privacyModal");
+const tosModal = document.getElementById("tosModal");
+
+document.getElementById("privacy-link").onclick = (e) => { e.preventDefault(); openModal(privacyModal); };
+document.getElementById("privacyModalClose").onclick = () => closeModal(privacyModal);
+document.getElementById("privacyClose").onclick = () => closeModal(privacyModal);
+
+document.getElementById("tos-link").onclick = (e) => { e.preventDefault(); openModal(tosModal); };
+document.getElementById("tosModalClose").onclick = () => closeModal(tosModal);
+document.getElementById("tosClose").onclick = () => closeModal(tosModal);
+
+window.addEventListener("click", (e) => {
+  if (e.target === privacyModal) closeModal(privacyModal);
+  if (e.target === tosModal) closeModal(tosModal);
+});
+
+/* 버튼 동작 */
+document.getElementById("command-btn").onclick = (e) => { e.preventDefault(); alert(langData[currentLang].commandAlert); };
+document.getElementById("openchat-btn").onclick = (e) => { e.preventDefault(); const url = e.currentTarget.dataset.url; if(url) window.open(url,"_blank"); else alert(langData[currentLang].openchatAlert); };
+document.getElementById("profile-btn").onclick = (e) => { e.preventDefault(); const url = e.currentTarget.dataset.url; if(url) window.open(url,"_blank"); else alert(langData[currentLang].profileAlert); };
+
+/* 다국어 데이터 */
+const langData = {
+  ko: {
+    commandBtn: "⚡ 명령어",
+    openchatBtn: "💬 옾픈채팅",
+    profileBtn: "👤 옾픈프로필",
+    privacyTitle: "개인정보처리방침",
+    privacyBody: `<p><strong>최종 업데이트: 2026년 1월</strong></p>
+<p>서비스 보호 및 검증을 위해 일부 정보를 수집할 수 있습니다.</p>
+<p>solix봇 사용 시 약관에 동의한 것으로 간주됩니다.</p>
+<p>동의하지 않으면 사용을 중단하세요.</p>
+<p>사용과 관련된 모든 책임은 사용자에게 있습니다.</p>`,
+    tosTitle: "서비스 약관",
+    tosBody: `<p><strong>최종 업데이트: 2026년 1월</strong></p>
+<p>사용 시 약관에 동의한 것으로 간주됩니다.</p>
+<p>서비스 제공 및 보호, 검증 강화</p>
+<p>데이터는 판매되지 않으며 검증에만 사용됩니다.</p>`,
+    commandAlert: "/명령어",
+    openchatAlert: "옾픈채팅 링크가 설정되지 않았습니다.",
+    profileAlert: "옾픈프로필 링크가 설정되지 않았습니다."
+  },
+  en: {
+    commandBtn: "⚡ Commands",
+    openchatBtn: "💬 Open Chat",
+    profileBtn: "👤 Open Profile",
+    privacyTitle: "Privacy Policy",
+    privacyBody: `<p><strong>Last Update: Jan 2026</strong></p>
+<p>We may collect some information to protect and verify the service.</p>
+<p>Using solix bot implies agreement to this policy.</p>
+<p>If you disagree, stop using the bot.</p>
+<p>All responsibilities are on the user.</p>`,
+    tosTitle: "Terms of Service",
+    tosBody: `<p><strong>Last Update: Jan 2026</strong></p>
+<p>Using the service implies agreement.</p>
+<p>Service provision, protection, and verification enhanced.</p>
+<p>Data is not sold and only used for verification.</p>`,
+    commandAlert: "Please insert command info here.",
+    openchatAlert: "Open chat link is not set.",
+    profileAlert: "Open profile link is not set."
+  },
+  jp: {
+    commandBtn: "⚡ コマンド",
+    openchatBtn: "💬 オープンチャット",
+    profileBtn: "👤 プロフィール",
+    privacyTitle: "プライバシーポリシー",
+    privacyBody: `<p><strong>最終更新: 2026年1月</strong></p>
+<p>サービス保護と確認のために一部情報を収集する場合があります。</p>
+<p>solixボットの使用は、この方針への同意とみなされます。</p>
+<p>同意しない場合は使用を中止してください。</p>
+<p>使用に関するすべての責任はユーザーにあります。</p>`,
+    tosTitle: "利用規約",
+    tosBody: `<p><strong>最終更新: 2026年1月</strong></p>
+<p>使用すると利用規約に同意したとみなされます。</p>
+<p>サービス提供、保護、確認を強化します。</p>
+<p>データは販売されず、確認のみに使用されます。</p>`,
+    commandAlert: "ここに後でコマンド内容を入れてください。",
+    openchatAlert: "オープンチャットリンクが設定されていません。",
+    profileAlert: "プロフィールリンクが設定されていません。"
+  },
+  cn: {
+    commandBtn: "⚡ 命令",
+    openchatBtn: "💬 开放聊天",
+    profileBtn: "👤 开放资料",
+    privacyTitle: "隐私政策",
+    privacyBody: `<p><strong>最后更新: 2026年1月</strong></p>
+<p>我们可能会收集部分信息以保护和验证服务。</p>
+<p>使用solix机器人即表示同意此政策。</p>
+<p>如果不同意，请停止使用。</p>
+<p>所有责任由用户承担。</p>`,
+    tosTitle: "服务条款",
+    tosBody: `<p><strong>最后更新: 2026年1月</strong></p>
+<p>使用本服务即表示同意条款。</p>
+<p>提供、保护和验证服务。</p>
+<p>数据不出售，仅用于验证。</p>`,
+    commandAlert: "请在此处插入命令信息。",
+    openchatAlert: "开放聊天链接未设置。",
+    profileAlert: "开放资料链接未设置。"
+  }
+};
+
+let currentLang = "ko";
+
+/* 언어 변경 */
+document.getElementById("langSelect").addEventListener("change", (e) => {
+  currentLang = e.target.value;
+  const data = langData[currentLang];
+  document.getElementById("command-btn").textContent = data.commandBtn;
+  document.getElementById("openchat-btn").textContent = data.openchatBtn;
+  document.getElementById("profile-btn").textContent = data.profileBtn;
+  document.getElementById("privacyTitle").innerText = data.privacyTitle;
+  document.getElementById("privacyBody").innerHTML = data.privacyBody;
+  document.getElementById("tosTitle").innerText = data.tosTitle;
+  document.getElementById("tosBody").innerHTML = data.tosBody;
+});
+</script>
+
+</body>
+</html>
